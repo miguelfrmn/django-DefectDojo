@@ -113,6 +113,7 @@ services:
           target: /app/docker/extra_settings
         - "defectdojo_media:/app/media"
   initializer:
+    restart: "no"
     image: "${DD_IMAGE_REGISTRY:-registry.defectdojo.com}/defectdojo/defectdojo-django:${DJANGO_VERSION:-latest}"
     depends_on:
       postgres:
